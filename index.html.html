@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="my">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f2342">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Chinland 2023">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png">
+  <link rel="manifest" href="/manifest.json">
+  <title>Chinland Constitution (2023)</title>
+  <style>
+    :root { --navy:#0f2342; --gold:#d4af37; --bg:#f4f6f9; --card:#fff; --text:#111827; }
+    body.dark { --bg:#0b1320; --card:#132035; --text:#e5e7eb; }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; font-family:system-ui,-apple-system,"Noto Sans Myanmar",sans-serif;
+      background:var(--bg); color:var(--text);
+      padding-bottom:calc(72px + env(safe-area-inset-bottom));
+    }
+    header {
+      position:sticky; top:0; z-index:10;
+      background:var(--navy); color:#fff;
+      padding:calc(12px + env(safe-area-inset-top)) 16px 12px;
+      display:flex; align-items:center; justify-content:space-between;
+    }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:700; }
+    .badge { font-size:12px; padding:4px 8px; border-radius:999px; background:rgba(255,255,255,.15); }
+    main { max-width:820px; margin:0 auto; padding:16px; }
+    .card {
+      background:var(--card); border-radius:14px; padding:16px;
+      box-shadow:0 2px 10px rgba(0,0,0,.06); margin-bottom:14px;
+    }
+    .section-heading { font-size:18px; font-weight:700; color:var(--gold); margin-bottom:10px; }
+    .law-intro p { text-align:justify; text-indent:1.5cm; margin:0 0 14px; line-height:1.85; }
+    .credit { font-size:13px; opacity:.8; margin-top:12px; }
+    nav.tabs {
+      position:fixed; left:0; right:0; bottom:0;
+      background:var(--card); border-top:1px solid rgba(128,128,128,.2);
+      display:grid; grid-template-columns:repeat(4,1fr);
+      padding:8px 0 calc(8px + env(safe-area-inset-bottom));
+    }
+    nav button {
+      background:none; border:0; color:inherit; font-size:12px; cursor:pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">⚖️ Chinland 2023</div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <span id="netStatus" class="badge">Online</span>
+      <button id="themeBtn" class="badge" style="border:0;color:#fff;cursor:pointer;">🌙</button>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <nav class="tabs">
+    <button onclick="renderTab('intro')">နိဒါန်း</button>
+    <button onclick="renderTab('chapters')">အခန်းများ</button>
+    <button onclick="renderTab('search')">ရှာဖွေရန်</button>
+    <button onclick="renderTab('guide')">iPhone လမ်းညွှန်</button>
+  </nav>
+
+  <script>
+    const CONSTITUTION_DATA = {
+      intro: {
+        title: "နိဒါန်း",
+        html: `
+          <div class="section-heading">နိဒါန်း</div>
+          <div class="law-intro">
+            <p>ချင်းပြည် (Chinland) သည် ချင်းမျိုးနွယ်စု အကြီးအကဲများက မိမိနယ်မြေအလိုက် မိမိတို့ဓလေ့ထုံးတမ်း ဥပဒေများဖြင့် အုပ်ချုပ်ခဲ့သည့် လွတ်လပ်သော အချုပ်အခြာအာဏာပိုင် တိုင်းပြည်တစ်ခု ဖြစ်သည်။ ချင်းလူမျိုးတို့သည် ကိုယ်ပိုင်ယဉ်ကျေးမှု၊ ဘာသာစကား၊ စာပေနှင့် ခိုင်မာသော သမိုင်းရှိသည့် လူမျိုးဖြစ်သည်။</p>
+            <p>၁၉ ရာစုတွင် ချင်းပြည် (Chinland) သည် နယ်ချဲ့ဗြိတိသျှတို့၏ ကျူးကျော်သိမ်းပိုက်မှုကြောင့် လွတ်လပ်ရေးဆုံးရှုံးခဲ့ရသည်။ ဗြိတိသျှထံမှ လွတ်လပ်ရေး အမြန်ရရှိရေးအတွက် ၁၉၄၇ ခုနှစ်တွင် ဗြိတိသျှကိုလိုနီနယ်များ ဖြစ်ကြသည့် ချင်း၊ ကချင်၊ ရှမ်း၊ ဗမာတို့သည် ပြည်ထောင်စုနိုင်ငံသစ် အတူတကွ တည်ဆောက်ရန် ပင်လုံစာချုပ်ကို လက်မှတ်ရေးထိုးခဲ့ကြသည်။ ထိုသို့ ပေါင်းစည်းရာတွင် ပြည်ထောင်စုအဖွဲ့ဝင် ပြည်ထောင်များ၌ ကိုယ်ပိုင်ပြဌာန်းခွင့်ရှိရန်နှင့် ပြည်ထောင်စုနိုင်ငံတွင် ဖက်ဒရယ်စနစ်နှင့် ဒီမိုကရေစီစနစ်တို့ကို ကျင့်သုံးရန် သဘောတူခဲ့ကြပါသည်။ သို့သော်လည်း လွတ်လပ်ရေးရပြီးနောက်တွင်မူ ဖက်ဒရယ်စနစ်နှင့် ဒီမိုကရေစီစနစ်တို့မှ သွေဖည်ပြီး အုပ်ချုပ်သူ အဆက်ဆက်က တစ်ပြည်ထောင်စနစ်နှင့် အာဏာရှင်စနစ်တို့ကို ဖော်ဆောင်ကျင့်သုံးခဲ့ကြသည်။</p>
+            <p>ထို့ကြောင့် ချင်းလူမျိုးတို့သည် တစ်ပြည်ထောင်စနစ်နှင့် အာဏာရှင်စနစ်တို့ကို ဖျက်သိမ်းပြီး ချင်းလူမျိုးတို့၏ ကိုယ်ပိုင်ပြဌာန်းခွင့်ကို ကျင့်သုံးဖော်ဆောင်ရန်နှင့် ဒီမိုကရေစီရေး၊ အမျိုးသားတန်းတူရေး၊ ကိုယ်ပိုင်ပြဌာန်းခွင့် အခွင့်အရေးများ အာမခံချက်ရှိသည့် ဖက်ဒရယ်ဒီမိုကရေစီ ပြည်ထောင်စု နိုင်ငံတည်ဆောက်ရန်အတွက် တော်လှန်တိုက်ပွဲဝင်လျက်ရှိပါသည်။</p>
+            <p>ချင်းလူမျိုးတို့၏ ကိုယ်ပိုင်ပြဋ္ဌာန်းခွင့်ကို လက်တွေ့ကျင့်သုံးပြီး ချင်းပြည် (Chinland) တည်ဆောက်ရေးနှင့် ချင်းအမျိုးသားတည်ဆောက်ရေး ဖော်ဆောင်ရန်အလို့ငှာ ချင်းပြည် (Chinland) ကောင်စီညီလာခံက ဤတော်လှန်ရေးကာလ ချင်းပြည် (Chinland) ဖွဲ့စည်းပုံအခြေခံဥပဒေ (၂၀၂၃) ကို ရေးဆွဲပြီး ၂၀၂၃ ခုနှစ်၊ ဒီဇင်ဘာလ (၆) ရက်နေ့တွင် အတည်ပြု ပြဋ္ဌာန်းလိုက်သည်။</p>
+          </div>
+          <div class="credit">Credit: Lenhung Naing · michaelnaingdai@gmail.com</div>
+        `
+      },
+      chapters: [
+        { title: "အခန်း (၁) — နောက်ထပ်ထည့်ရန်", body: "သင့် CC.html / JS data ထဲမှ အခန်းစာသားများကို ဤနေရာတွင် ထည့်သွင်းပါ။" }
+      ]
+    };
+
+    function updateNetStatus() {
+      const el = document.getElementById("netStatus");
+      el.textContent = navigator.onLine ? "Online" : "Offline";
+    }
+    window.addEventListener("online", updateNetStatus);
+    window.addEventListener("offline", updateNetStatus);
+    updateNetStatus();
+
+    document.getElementById("themeBtn").onclick = () => document.body.classList.toggle("dark");
+
+    function renderTab(tab) {
+      const app = document.getElementById("app");
+      if (tab === "intro") {
+        app.innerHTML = `<div class="card">${CONSTITUTION_DATA.intro.html}</div>`;
+      } else if (tab === "chapters") {
+        app.innerHTML = CONSTITUTION_DATA.chapters.map(c =>
+          `<div class="card"><div class="section-heading">${c.title}</div><p>${c.body}</p></div>`
+        ).join("");
+      } else if (tab === "search") {
+        app.innerHTML = `<div class="card"><input id="q" placeholder="ပုဒ်မ/စကားလုံး ရှာရန်..." oninput="doSearch(this.value)" style="width:100%;padding:10px;border-radius:8px;border:1px solid #999;"><div id="res" style="margin-top:12px;"></div></div>`;
+      } else {
+        app.innerHTML = `<div class="card"><div class="section-heading">iPhone Offline ထည့်သွင်းနည်း</div><ol><li>Safari ဖြင့် ဖွင့်ပါ။</li><li>Share → Add to Home Screen နှိပ်ပါ။</li><li>Home Screen မှ icon ကို တစ်ခါပြန်ဖွင့်ပါ။</li><li>Airplane Mode ဖြင့် စမ်းသပ်ပါ။</li></ol></div>`;
+      }
+    }
+    function doSearch(q) {
+      const res = document.getElementById("res");
+      if (!q.trim()) { res.innerHTML = ""; return; }
+      const hit = CONSTITUTION_DATA.intro.html.includes(q.trim());
+      res.innerHTML = hit ? "နိဒါန်းထဲတွင် တွေ့ရှိသည်။" : "မတွေ့ပါ။";
+    }
+    renderTab("intro");
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js"));
+    }
+  </script>
+</body>
+</html>
